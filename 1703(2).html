@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма с элементами Bootstrap</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .form-container {
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        .nested {
+            display: none; /* Скрываем подсписки по умолчанию */
+            margin-left: 20px; /* Отступ для подсписков */
+        }
+        .list-group-item {
+            cursor: pointer; /* Указатель на курсор для интерактивности */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    <h2>Форма с элементами Bootstrap</h2>
+    <div class="form-container">
+        <form>
+
+            <div class="form-group mb-3">
+                <label for="exampleInputText">Текстовое поле</label>
+                <input type="text" class="form-control is-valid" id="exampleInputText" placeholder="Введите текст" value="Пример текста">
+                <div class="valid-feedback">Все в порядке!</div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="exampleInputEmail">Email адрес</label>
+                <input type="email" class="form-control is-invalid" id="exampleInputEmail" placeholder="Введите email" required>
+                <div class="invalid-feedback">Пожалуйста, введите корректный email.</div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="exampleSelect">Выберите опцию</label>
+                <select class="form-select me-2" id="exampleSelect">
+                    <option>Опция 1</option>
+                    <option>Опция 2</option>
+                    <option>Опция 3</option>
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="exampleTextarea">Текстовая область</label>
+                <textarea class="form-control" id="exampleTextarea" rows="3" placeholder="Введите текст"></textarea>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="dateInput">Дата</label>
+                <input type="date" class="form-control" id="dateInput">
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="timeInput">Время</label>
+                <input type="time" class="form-control" id="timeInput">
+            </div>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input me-2" type="checkbox" id="exampleCheck1">
+                <label class="form-check-label" for="exampleCheck1">
+                    Чекбокс 1
+                </label>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input me-2" type="checkbox" id="exampleCheck2">
+                <label class="form-check-label" for="exampleCheck2">
+                    Чекбокс 2
+                </label>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Выберите вариант</label>
+                <div class="form-check">
+                    <input class="form-check-input me-2" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                    <label class="form-check-label" for="exampleRadios1">
+                        Вариант 1
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input me-2" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
+                    <label class="form-check-label" for="exampleRadios2">
+                        Вариант 2
+                    </label>
+                </div>
+            </div>
+
+            <!-- Многоуровневый список -->
+<div class="form-group mb-3">
+    <label>Список элементов</label>
+    <ul class="list-group">
+        <li class="list-group-item" onclick="toggleNested(this)">Элемент 1
+            <ul class="list-group nested">
+                <li class="list-group-item">Подэлемент 1.1</li>
+                <li class="list-group-item" onclick="toggleNested(this)">Подэлемент 1.2
+                    <ul class="list-group nested">
+                        <li class="list-group-item">Подподэлемент 1.2.1</li>
+                        <li class="list-group-item">Подподэлемент 1.2.2</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li class="list-group-item" onclick="toggleNested(this)">Элемент 2
+            <ul class="list-group nested">
+                <li class="list-group-item">Подэлемент 2.1</li>
+                <li class="list-group-item">Подэлемент 2.2</li>
+            </ul>
+        </li>
+        <li class="list-group-item" onclick="toggleNested(this)">Элемент 3
+            <ul class="list-group nested">
+                <li class="list-group-item">Подэлемент 3.1</li>
+                <li class="list-group-item">Подэлемент 3.2</li>
+            </ul>
+        </li>
+    </ul>
+    <button type="submit" class="btn btn-primary ms-2 me-2">Отправить</button>
+</div>
+
+<script>
+    function toggleNested(element) {
+        const nestedList = element.querySelector('.nested');
+        if (nestedList) {
+            nestedList.style.display = nestedList.style.display === 'block' ? 'none' : 'block';
+        }
+    }
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

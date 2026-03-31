@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinner Examples</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Общие стили для контейнеров спиннеров */
+        .spinner-container {
+            display: none;  /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Стили для центрирования спиннеров в пределах container-fluid*/
+        .centered-spinner-container {
+          display: flex;
+          justify-content: center; /* Горизонтальное центрирование */
+          align-items: center; /* Вертикальное центрирование */
+          min-height: 100px; /* Чтобы было место для центрирования */
+        }
+
+        /* Дополнительные стили для размеров (чтобы было видно) */
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+        .spinner-grow-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h1>Spinner Examples</h1>
+
+        <h2>кольцо</h2>
+        <div class="row">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-secondary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-danger" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-warning" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-info" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-dark" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mt-4">кругляшок</h2>
+        <div class="row">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-secondary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-success" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+         <div class="row mt-3">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-danger" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-warning" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-info" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-light" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-dark" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mt-4">размеры</h2>
+        <div class="row">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+           <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+             <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-border spinner-border-lg text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+       <div class="row mt-3">
+            <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow spinner-grow-sm text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+           <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+             <div class="col-md-4 centered-spinner-container">
+                <div class="spinner-grow spinner-grow-lg text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mt-4">кнопка со спинером</h2>
+         <button class="btn btn-primary" disabled>
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+             Loading...
+         </button>
+
+        <h2 class="mt-4">общий спинер (Example)</h2>
+        <button class="btn btn-success mt-3" onclick="showGlobalSpinnerWithTimeout()">Show Global Spinner (5 seconds)</button>
+
+        <!-- Контейнер для глобального спиннера -->
+        <div id="globalSpinnerContainer" class="spinner-container">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let spinnerTimeout;
+
+        function showGlobalSpinnerWithTimeout() {
+            showGlobalSpinner();
+            spinnerTimeout = setTimeout(hideGlobalSpinner, 5000);
+        }
+
+        function showGlobalSpinner() {
+            document.getElementById('globalSpinnerContainer').style.display = 'flex';
+        }
+
+        function hideGlobalSpinner() {
+            document.getElementById('globalSpinnerContainer').style.display = 'none';
+            clearTimeout(spinnerTimeout);
+        }
+    </script>
+
+</body>
+</html>

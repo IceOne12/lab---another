@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Форма с Popover (Native + Polyfill)</title>
+  <style>
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    /* Стили для popover */
+    [popover] {
+      background-color: #f0f0f0; /* Светлый фон */
+      color: #333; /* Темный текст */
+      border: 1px solid #ccc; /* Серая граница */
+      border-radius: 4px; /* Закругленные углы */
+      padding: 10px;
+      font-size: 0.9em;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Тень для визуального разделения */
+      z-index: 10; /* Важно, чтобы popover был над другими элементами */
+    }
+
+    /* Добавляем немного отступа кнопкам */
+    button {
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <form>
+
+    <div class="form-group">
+      <label for="text-field">Текстовое поле:</label>
+      <input type="text" id="text-field" name="text-field" value="Пример текста" aria-describedby="text-field-popover">
+      <button popovertarget="text-field-popover" popovertargetaction="show">Подсказка</button>
+      <div id="text-field-popover" popover="manual">Введите любой текст.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email адрес:</label>
+      <input type="email" id="email" name="email" placeholder="Введите email" class="error" aria-describedby="email-popover">
+      <button popovertarget="email-popover" popovertargetaction="show">Подсказка</button>
+      <div id="email-popover" popover="manual">Пожалуйста, введите корректный email. Пример: user@example.com</div>
+    </div>
+
+    <div class="form-group">
+      <label for="option">Выберите опцию:</label>
+      <select id="option" name="option" aria-describedby="option-popover">
+        <option>Опция 1</option>
+        <option>Опция 2</option>
+        <option>Опция 3</option>
+      </select>
+      <button popovertarget="option-popover" popovertargetaction="show">Подсказка</button>
+      <div id="option-popover" popover="manual">Выберите один из предложенных вариантов.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="textarea">Текстовая область:</label>
+      <textarea id="textarea" name="textarea" rows="4" cols="30" placeholder="Введите текст" aria-describedby="textarea-popover"></textarea>
+      <button popovertarget="textarea-popover" popovertargetaction="show">Подсказка</button>
+      <div id="textarea-popover" popover="manual">Введите здесь большой объем текста.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Дата:</label>
+      <input type="date" id="date" name="date" aria-describedby="date-popover">
+      <button popovertarget="date-popover" popovertargetaction="show">Подсказка</button>
+      <div id="date-popover" popover="manual">Выберите дату из календаря.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="time">Время:</label>
+      <input type="time" id="time" name="time" aria-describedby="time-popover">
+      <button popovertarget="time-popover" popovertargetaction="show">Подсказка</button>
+      <div id="time-popover" popover="manual">Выберите время.</div>
+    </div>
+
+    <div class="form-group">
+      Чекбоксы:
+      <input type="checkbox" id="checkbox1" name="checkbox1" aria-describedby="checkbox-popover">
+      <label for="checkbox1">Чекбокс 1</label>
+      <input type="checkbox" id="checkbox2" name="checkbox2" aria-describedby="checkbox-popover">
+      <label for="checkbox2">Чекбокс 2</label>
+      <button popovertarget="checkbox-popover" popovertargetaction="show">Подсказка</button>
+      <div id="checkbox-popover" popover="manual">Выберите один или несколько вариантов.</div>
+    </div>
+
+    <div class="form-group">
+      Выберите вариант:
+      <input type="radio" id="radio1" name="radio" value="option1" aria-describedby="radio-popover">
+      <label for="radio1">Вариант 1</label><br>
+      <input type="radio" id="radio2" name="radio" value="option2" checked aria-describedby="radio-popover">
+      <label for="radio2">Вариант 2</label>
+      <button popovertarget="radio-popover" popovertargetaction="show">Подсказка</button>
+      <div id="radio-popover" popover="manual">Выберите только один вариант.</div>
+    </div>
+
+    <button type="submit">Отправить</button>
+
+  </form>
+
+  <!-- Подключаем полифил для popover -->
+  <script src="https://cdn.jsdelivr.net/npm/element-internals-polyfill@latest/dist/element-internals.min.js"></script>
+</body>
+</html>

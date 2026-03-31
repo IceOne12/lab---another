@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chart.js Popover Example</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    #chart-container {
+      width: 600px;
+      margin: 0 auto;
+      position: relative; /* Для позиционирования popover */
+    }
+
+    .popover {
+      position: absolute;
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 5px;
+      display: none; /* Скрыт по умолчанию */
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="chart-container">
+    <canvas id="myChart"></canvas>
+    <div id="myPopover" class="popover">
+      <p id="popover-content">Тут будет информация о точке</p>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('myChart').getContext('2d');
+    const popover = document.getElementById('myPopover');
+    const popoverContent = document.getElementById('popover-content');
+    const chartContainer = document.getElementById('chart-container');
+
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Янв', 'Фев', 'Март', 'Апр', 'Май', 'Июнь'],
+        datasets: [{
+          label: 'Данные',
+          data: [65, 59, 80, 81, 56, 55],
+          fill: false,
+          borderColor: 'rgb(75, 192, 192)',
+          tension: 0.1
+        }]
+      },
+      options: {
+        plugins: {
+          tooltip: {
+            enabled: false  // Отключаем встроенные тултипы Chart.js
+          }
+        },
+        onClick: (event, elements) => { // Заменяем onHover на onClick
+          if (elements.length > 0) {
+            const index = elements[0].index;
+            const datasetIndex = elements[0].datasetIndex;
+            const dataPoint = chart.data.datasets[datasetIndex].data[index];
+            const label = chart.data.labels[index];
+
+            // Показываем popover с информацией
+            popoverContent.textContent = `Значение: ${dataPoint}, Месяц: ${label}`;
+            popover.style.display = 'block';
+
+            // Получаем координаты точки на графике
+            const rect = event.chart.canvas.getBoundingClientRect();
+            const x = event.element.x + rect.left - (popover.offsetWidth / 2) + window.scrollX;
+            const y = event.element.y + rect.top - popover.offsetHeight - 10 + window.scrollY;
+
+            // Позиционируем popover
+            popover.style.left = `${x}px`;
+            popover.style.top = `${y}px`;
+
+          } else {
+            // Клик вне точек - скрываем popover
+            popover.style.display = 'none';
+          }
+        },
+        onHover: (event, elements) => { // Добавляем onHover для изменения курсора
+          chart.canvas.style.cursor = elements.length > 0 ? 'pointer' : 'default';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

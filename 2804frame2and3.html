@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Bar Examples</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      .custom-progress-bar {
+        background-color: #a3c75f; /*  Custom color for completed progress */
+      }
+
+      .custom-text-color {
+        color: #a3c75f; /*  Custom color for text */
+      }
+
+      .thin-progress {
+        height: 5px; /*  Thin progress bar */
+      }
+
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h1>Progress Bar </h1>
+
+
+
+        <h2 class="mt-4">разноцветные </h2>
+        <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+        </div>
+        <div class="progress mt-2">
+            <div class="progress-bar bg-info" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+        </div>
+        <div class="progress mt-2">
+            <div class="progress-bar bg-warning" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+        </div>
+        <div class="progress mt-2">
+            <div class="progress-bar bg-danger" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
+        </div>
+
+        <h2 class="mt-4">полосный</h2>
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">60%</div>
+        </div>
+
+        <h2 class="mt-4">анимированный полосный</h2>
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">40%</div>
+        </div>
+
+        <h2 class="mt-4">другой размер</h2>
+         <div class="progress" style="height: 10px;">
+            <div class="progress-bar" role="progressbar" style="width: 30%;" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">30%</div>
+        </div>
+        <div class="progress mt-2" style="height: 20px;">
+            <div class="progress-bar" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">60%</div>
+        </div>
+
+        <h2 class="mt-4">кастомный цвет</h2>
+        <div class="progress">
+            <div class="progress-bar custom-progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+        </div>
+
+        <h2 class="mt-4">кастомный текст</h2>
+        <div class="progress">
+            <div class="progress-bar bg-dark" role="progressbar" style="width: 90%; color: #a3c75f;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90% - Custom Text</div>
+        </div>
+
+        <h2 class="mt-4">тонкая</h2>
+        <div class="progress thin-progress">
+            <div class="progress-bar bg-secondary" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+       <h2 class="mt-4">Simulated Progress Bar</h2>
+       <div class="progress">
+           <div id="simulatedProgressBar" class="progress-bar bg-primary" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+       </div>
+       <button class="btn btn-primary mt-3" onclick="simulateProgress()">Simulate Progress</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function simulateProgress() {
+            let progressBar = document.getElementById('simulatedProgressBar');
+            let width = 0;
+            let interval = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                    progressBar.setAttribute('aria-valuenow', width);
+                    progressBar.innerText = width + '%'; // Отображение процента
+                }
+            }, 50);
+        }
+    </script>
+
+</body>
+</html>

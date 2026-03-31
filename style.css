@@ -1,0 +1,25 @@
+/* Ваши стили здесь. Например: */
+.carousel-item {
+  height: 500px; /* Задайте желаемую высоту карусели */
+}
+
+.carousel-item img {
+  object-fit: cover;
+  height: 100%;
+}
+
+/*  Пример стилизации карточек */
+.card {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/*  Пример стилизации футера */
+footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+}
